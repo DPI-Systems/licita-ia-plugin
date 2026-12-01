@@ -1,7 +1,7 @@
 {
   "name": "licita-ia",
   "displayName": "Licita IA",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Licitaciones públicas de España en Claude: busca y filtra oportunidades, consulta las recomendaciones de tu organización, lee los pliegos con cita de página, analiza la competencia y la baja, y prepara la oferta con los procedimientos de Licita IA.",
   "author": {
     "name": "DPI Systems",

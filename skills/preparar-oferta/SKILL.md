@@ -18,28 +18,35 @@ metadata:
   - No respondas «no hay datos»: sin conexión no has consultado nada.
 - Si combinas estos datos con los de otra fuente, di de dónde sale cada uno.
 
-Licita IA guarda **recetas**: procedimientos tipo con sus fases, sus criterios de calidad y las
-salidas que deben producir. Las ejecutas tú, fase a fase, con las herramientas del conector.
+Licita IA guarda **recetas**: procedimientos tipo (estudio de costes, checklist de sobres,
+extraer modelos) con sus fases y sus reglas de validación. Las ejecutas tú, fase a fase, y Licita
+comprueba cada entrega con las MISMAS reglas que su agente en la web.
 
-## 1. Elegir la receta
+## 1. Elegir la receta y preparar la licitación
 
-- `ver_receta()` sin argumentos lista las recetas disponibles (por ejemplo «Qué presentar»,
-  «Estudio de costes», «Extraer modelos»).
-- `ver_receta(procedimiento=<id o nombre>)` devuelve la receta entera: contexto, fases,
-  criterios, salidas y qué herramienta del MCP usar en cada paso.
-- Si responde que la organización no la tiene disponible, dilo una vez y sigue con el método
-  manual de abajo.
+- `ver_receta()` sin argumentos lista las recetas disponibles.
+- `ver_receta(procedimiento=<id o nombre>, licitacion_id=<id>)` devuelve el índice completo y el
+  estado en esa licitación (con su tarjeta de progreso). Antes de empezar, di a la persona qué va
+  a recibir: el estudio de costes, por ejemplo, vuelca partidas y generadores de gasto, no valora.
+- Requisito: los documentos de la licitación PROCESADOS. Si no lo están, propón
+  `procesar_documentos` y espera con `ver_trabajo`. No descargues los PDF a mano para seguir.
+- Si la organización no tiene la receta disponible, dilo una vez y sigue con el método manual.
 
-## 2. Ejecutarla
+## 2. Ejecutarla, fase a fase
 
-- Sigue las fases **en orden** y respeta los criterios de cada una: son la definición de «bien
-  hecho».
-- Cada dato sale del pliego: `buscar_en_documentos` → `leer_documento`, con cita de documento y
-  página. Las tablas de precios y los modelos de anexo, mejor con `modo="imagen"`.
-- Si una fase pide un fichero del Workbench o el Excel de mediciones: `archivos_licitacion`.
-- Lo que la receta marca como «sólo en la web» (guardar entregables, rellenar el Word con la
-  plantilla de la empresa) no se puede hacer desde aquí: dilo y deja el contenido listo para
-  copiar.
+- `ver_receta(procedimiento, fase=<id>, licitacion_id)` da las instrucciones y los modelos de
+  validación de la fase, enteros.
+- Lee con `ver_tablas` (índice completo de tablas, filas de una tabla, BC3), `buscar_en_documentos`
+  y `leer_documento` (por páginas devuelve los `chunk_id` para citar). Cita siempre con el
+  `chunk_id` que te dieron: nunca lo inventes.
+- Entrega CADA salida con `guardar_entregable`: te dice si valida y, si no, qué falla. Corrige y
+  vuelve a entregarla hasta que valide. Las tablas largas, en tandas con `anadir=true`.
+- Al final, `generar_excel` vuelca las salidas validadas al Excel con la marca de Licita, que queda
+  en el Workbench.
+- Cierra con un resumen: cuántas filas hay de cada tabla y TODOS los puntos a revisar que
+  devuelve la tarjeta, uno por uno. No des la receta por terminada si alguna fase no valida.
+- Lo que la receta marca como «sólo en la web» (rellenar el Word con la plantilla de la empresa)
+  no se puede hacer desde aquí: dilo.
 - Para la documentación propia de la empresa (certificados, solvencia acreditada, CV),
   `buscar_documentacion_corporativa`.
 
